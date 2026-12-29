@@ -104,7 +104,7 @@ class MikaColors(
         surface = if (isDark) Color(0xFF1C1C1E) else Color(0xFFFFFFFF),
         fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair,
         edge = Color.Transparent,
-        accent = accent, accentSoft = accentSoft, onAccent = onAccent,
+        accent = accent, accentSoft = accentSoft, accent2 = accent2, onAccent = onAccent,
         ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
         neutralSoft = neutralSoft, answer = answer, greySoft = greySoft, glass = glass, glassEdge = glassEdge,
         cardShadow = Color.Transparent, floatShadow = floatShadow, thumb = thumb, series = series, seriesOther = seriesOther,

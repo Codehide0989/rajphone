@@ -26,7 +26,7 @@ class SystemTtsDeviceTest {
         SystemTtsModel(
             context = context,
             engineFactory = { AndroidSystemTtsEngine(it, engine) },
-            resolvedLanguage = { language },
+            languageTag = { language.speechTag ?: "en" },
             outputDir = { File(context.cacheDir, "voice") },
         ).synthesize(TtsRequest(text, voice = voice))
 
