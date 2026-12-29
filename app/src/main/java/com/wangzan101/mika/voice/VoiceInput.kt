@@ -3,7 +3,6 @@ package com.wangzan101.mika.voice
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.voice.model.SttProtocol
 import com.wangzan101.mika.voice.model.SttSelection
 import com.wangzan101.mika.voice.model.SttSelectionController
@@ -35,8 +34,8 @@ class VoiceInput(
     private val systemCompatibility: () -> Boolean = { SystemSpeech.serviceCompatibility() },
     /** 「自动」在手机自带识别不能用时退到哪个已安装的语音包(按识别语言挑);没有为 null。 */
     private val autoPack: (speechTag: String?) -> String? = { tag -> OnDeviceAuto.installedPack(voiceModels, tag) },
-    /** 没指定识别语言时用的语言:跟 App 界面语言。 */
-    private val appSpeechTag: () -> String = { SystemSpeech.speechTag(AppLanguage.current(context)) },
+    /** 没指定识别语言时用的语言:Raj 用印地语([SystemSpeech.ASSISTANT_TAG]),界面文字与这个无关。 */
+    private val appSpeechTag: () -> String = { SystemSpeech.ASSISTANT_TAG },
 ) : VoiceSource {
     private val context = context.applicationContext
 

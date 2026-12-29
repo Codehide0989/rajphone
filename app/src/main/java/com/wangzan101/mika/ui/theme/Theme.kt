@@ -165,6 +165,8 @@ private fun scheme(c: MikaColors): ColorScheme {
         // Material 自带的按钮、滑块、输入框描边一律黑白;强调色只在对话里明写 c.accent 的地方用
         primary = c.ink, onPrimary = c.surface, primaryContainer = c.fill, onPrimaryContainer = c.ink,
         secondary = c.ink, onSecondary = c.surface,
+        // 次强调色(Raj 品牌青)放在 Material 的第三色槽里;三色之上的字深浅按底色定,保证看得清
+        tertiary = c.accent2, onTertiary = if (c.isDark) c.bg else Color.White,
         background = c.bg, onBackground = c.ink,
         surface = c.surface, onSurface = c.ink, surfaceVariant = c.fill, onSurfaceVariant = c.ink2,
         surfaceContainerLowest = c.surface, surfaceContainerLow = c.surface, surfaceContainer = c.surface,

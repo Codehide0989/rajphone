@@ -289,7 +289,7 @@ class UpdateCheckerTest {
         val settings = MirrorSettings(enabled = true, mirrors = listOf(mirror))
         val c = checker(mirrors = settings, abis = listOf("arm64-v8a"))
         c.check(manual = true)
-        assertTrue(c.state.value.latest!!.apkUrl!!.endsWith("/Mika-v0.2.0.apk"))
+        assertTrue(c.state.value.latest!!.apkUrl!!.endsWith("/Raj-v0.2.0.apk"))
 
         officialAvailable = true
         fallbackAvailable = false

@@ -205,7 +205,7 @@ class SettingsScreenTest {
         compose.onNodeWithText("不支持").assertIsDisplayed()
     }
 
-    /** 「自主模式」在手机操作的「做事时」里;点开关或整行都切换(默认开由 ApprovalStore 管,这里只看行和开关)。 */
+    /** 「自主模式」在手机操作的「做事时」里;点开关或整行都切换(默认关由 ApprovalStore 管,这里只看行和开关)。 */
     @Test
     fun autonomousSwitchToggles() {
         val toggled = mutableListOf<Boolean>()

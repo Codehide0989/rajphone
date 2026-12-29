@@ -13,15 +13,6 @@
     <string name="about_feedback_sheet_sub">مەسىلىگە يولۇققاندا ياكى پىكرىڭىز بولغاندا، ئۆزىڭىزگە قولاي بىر يەرنى تاللاپ ئاپتورغا ئېيتىڭ</string>
     <string name="about_feedback_github">GitHub تا مەسىلە يوللاش</string>
     <string name="about_feedback_github_sub">Bug مەلۇم قىلىش، تەلەپ ئوتتۇرىغا قويۇش، ئىلگىرىلىشىنى ئىز قوغلىغىلى بولىدۇ</string>
-    <string name="about_group">ئاپتور بىلەن ئالاقىلىشىش</string>
-    <string name="about_group_sub">ئۈندىدار قوشۇپ ئىشلىتىش ئۇسۇلىنى سۆزلىشىڭ، پىكىر بېرىڭ</string>
-    <string name="about_group_sheet_title">ئاپتور بىلەن ئالاقىلىشىش</string>
-    <string name="about_group_sheet_sub">ئىشلىتىش ئۇسۇلى ھەققىدە پاراڭلىشىش، پىكىر بېرىش؛ ئۈندىداردا قوشقاندا ئىزاھاتقا Mika دەپ يېزىڭ</string>
-    <string name="about_group_hint">رەسىمنى ئۇزۇن بېسىپ ساقلاڭ · ياكى ئۈندىداردا سايىلەڭ</string>
-    <string name="about_save_qr">ئىككى ئۆلچەملىك كودنى ساقلاش</string>
-    <string name="about_qr_saved">ئىككى ئۆلچەملىك كود ئالبومغا ساقلاندى</string>
-    <string name="about_qr_save_failed">ساقلىغىلى بولمىدى، ئېكراننى كېسىپ ساقلىسىڭىز بولىدۇ</string>
-    <string name="about_follow">X دا ئەگىشىش</string>
     <string name="about_repo">ئوچۇق كودلۇق ئامبار</string>
     <string name="about_guide">ئىشلىتىش چۈشەندۈرۈشى</string>
     <string name="about_data_note">مۇكانىڭ ئۆز مۇلازىمېتىرى يوق\nسۆزلىرىڭىز پەقەت ئۆزىڭىز تەڭشىگەن مودېل مۇلازىمەت تەمىنلىگۈچىگىلا ئەۋەتىلىدۇ</string>

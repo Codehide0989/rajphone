@@ -9,7 +9,7 @@
     <string name="skydive_signin_note">OpenAI가 제3자에게 공개한 공식 API가 아니어서 언제든 중단될 수 있어요</string>
     <string name="skydive_signin_failed">로그인이 끝나지 않았어요</string>
     <string name="skydive_noplan_title">이 계정으로는 Skydive를 쓸 수 없어요</string>
-    <string name="skydive_noplan_body">이 계정에 아직 Skydive가 열리지 않았거나 Mika 버전이 오래되었을 수 있어요. Mika를 업데이트한 뒤 다시 시도하거나 다른 계정을 사용하세요. Business 계정이라면 로그인할 때 좌석이 있는 워크스페이스를 고르세요.</string>
+    <string name="skydive_noplan_body">이 계정에 아직 Skydive가 열리지 않았거나 Raj 버전이 오래되었을 수 있어요. Mika를 업데이트한 뒤 다시 시도하거나 다른 계정을 사용하세요. Business 계정이라면 로그인할 때 좌석이 있는 워크스페이스를 고르세요.</string>
     <string name="skydive_switch_account">다른 계정 사용</string>
     <string name="skydive_hint">말하거나 입력하면 Skydive가 이 화면에서 바로 합니다</string>
     <string name="skydive_input">Skydive에게 할 일을 알려 주세요</string>

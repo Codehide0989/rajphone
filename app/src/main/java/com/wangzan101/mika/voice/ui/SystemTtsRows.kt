@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import com.wangzan101.mika.R
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.settings.VoiceSettings
 import com.wangzan101.mika.ui.components.ActionSheet
@@ -71,7 +70,7 @@ internal fun SystemTtsRows(
     val engines by produceState(emptyList<SystemTtsEngineInfo>()) { value = SystemTtsDiscovery.engines(context) }
     val voices by produceState<List<SystemTtsVoiceInfo>?>(null, engine) {
         value = null
-        val preferred = AppLanguage.resolved(context).speechTag?.let(Locale::forLanguageTag) ?: Locale.getDefault()
+        val preferred = Locale.forLanguageTag(SystemSpeech.ASSISTANT_TAG)
         value = SystemTtsDiscovery.voices(context, engine, preferred)
     }
     var enginesOpen by remember { mutableStateOf(false) }

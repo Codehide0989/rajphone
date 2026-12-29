@@ -28,8 +28,11 @@ class MikaColors(
     val hair: Color,
     /** 卡片描边。 */
     val edge: Color,
+    /** 主强调色(Raj 品牌蓝):按钮、选中、链接。 */
     val accent: Color,
     val accentSoft: Color,
+    /** 次强调色(Raj 品牌青):次级高亮、图表、点缀。 */
+    val accent2: Color,
     /** 强调色上的文字和图标。 */
     val onAccent: Color,
     val ok: Color,
@@ -68,7 +71,7 @@ class MikaColors(
     /** 换一种强调色,其余不变;淡底的透明度和原来一样(浅色 10%、深色 16%)。 */
     fun withAccent(accent: Color, onAccent: Color) = MikaColors(
         bg = bg, surface = surface, fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair, edge = edge,
-        accent = accent, accentSoft = accent.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f), onAccent = onAccent,
+        accent = accent, accentSoft = accent.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f), accent2 = accent2, onAccent = onAccent,
         ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
         neutralSoft = neutralSoft, answer = answer, greySoft = greySoft, glass = glass, glassEdge = glassEdge,
         cardShadow = cardShadow, floatShadow = floatShadow, thumb = thumb, series = series, seriesOther = seriesOther,
@@ -83,7 +86,7 @@ class MikaColors(
         val page = if (isDark) bg else surface
         return MikaColors(
             bg = page, surface = surface, fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair, edge = edge,
-            accent = accent, accentSoft = accentSoft, onAccent = onAccent,
+            accent = accent, accentSoft = accentSoft, accent2 = accent2, onAccent = onAccent,
             ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
             neutralSoft = neutralSoft, answer = if (isDark) Color(0xFF1C1C1F) else Color(0xFFF4F5F7), greySoft = greySoft,
             glass = if (isDark) glass else Color(0xF5FFFFFF), glassEdge = glassEdge,
@@ -125,6 +128,7 @@ val LightColors = MikaColors(
     edge = Color(0x0D000000),
     accent = Color(0xFF0A7CFF),
     accentSoft = Color(0x1A0A7CFF),
+    accent2 = Color(0xFF0891B2),
     onAccent = Color(0xFFFFFFFF),
     ok = Color(0xFF1F9D55),
     okSoft = Color(0x1F1F9D55),
@@ -148,7 +152,7 @@ val LightColors = MikaColors(
 )
 
 val DarkColors = MikaColors(
-    bg = Color(0xFF0E0E10),
+    bg = Color(0xFF0B0F14),
     surface = Color(0xFF1A1A1D),
     fill = Color(0x0FFFFFFF),
     ink = Color(0xFFF2F2F4),
@@ -157,8 +161,9 @@ val DarkColors = MikaColors(
     inkSoft = Color(0xFFC6C6CD),
     hair = Color(0x14FFFFFF),
     edge = Color(0x0FFFFFFF),
-    accent = Color(0xFF3D97FF),
-    accentSoft = Color(0x293D97FF),
+    accent = Color(0xFF2F80FF),
+    accentSoft = Color(0x292F80FF),
+    accent2 = Color(0xFF22D3EE),
     onAccent = Color(0xFFFFFFFF),
     ok = Color(0xFF3CCF7A),
     okSoft = Color(0x243CCF7A),

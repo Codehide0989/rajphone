@@ -60,7 +60,7 @@ internal fun StarPromptDialog(
             ) {
                 // 原 logo:这是品牌时刻,不跟用户换过的图(和关于页一致)
                 Image(
-                    painterResource(R.drawable.mika_launcher_art), contentDescription = null,
+                    painterResource(R.drawable.r_launcher_art), contentDescription = null,
                     Modifier.size(60.dp).clip(RoundedCornerShape(17.dp)),
                 )
                 Text(stringResource(R.string.star_title), Modifier.padding(top = 16.dp), style = MikaType.Title, color = c.ink)

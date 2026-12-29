@@ -38,15 +38,24 @@ class AccentPaletteTest {
         }
     }
 
-    @Test fun textOnEveryAccentIsAtLeastAsLegibleAsOnDefaultBlue() {
+    @Test fun textOnEveryAccentStaysLegible() {
+        // 每种强调色上的白字都要达到 WCAG 对图形/大字的最低要求(3:1),别只和默认蓝比:默认蓝换成品牌蓝后
+        // 不再是"最难认的那一个",相对比较会失效。
         for (dark in listOf(false, true)) {
-            val blue = palette(dark, ThemeAccent.Blue)
-            val floor = contrast(blue.accent, blue.onAccent)
             for (accent in ThemeAccent.entries) {
                 val c = palette(dark, accent)
                 val ratio = contrast(c.accent, c.onAccent)
-                assertTrue("$accent dark=$dark: ${"%.2f".format(ratio)} < ${"%.2f".format(floor)}", ratio >= floor - 0.01)
+                assertTrue("$accent dark=$dark: ${"%.2f".format(ratio)} < 3.0", ratio >= 3.0)
             }
+        }
+    }
+
+    @Test fun secondaryAccentStandsOutFromThePage() {
+        // 次强调色(品牌青)也要在页面上看得清。
+        for (dark in listOf(false, true)) {
+            val c = palette(dark, ThemeAccent.Blue)
+            val ratio = contrast(c.accent2, c.bg)
+            assertTrue("accent2 dark=$dark: ${"%.2f".format(ratio)} < 3.0", ratio >= 3.0)
         }
     }
 

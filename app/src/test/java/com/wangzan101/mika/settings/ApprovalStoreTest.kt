@@ -11,27 +11,36 @@ import org.junit.rules.TemporaryFolder
 class ApprovalStoreTest {
     @get:Rule val tmp = TemporaryFolder()
 
-    @Test fun unreadableFileFallsBackToTheDefault() {
+    @Test
+    fun unreadableFileFallsBackToTheDefault() {
         val f = tmp.root.resolve("a.json").apply { writeText("{not json") }
-        assertTrue(ApprovalStore(f).autonomous.value)
+        assertFalse(ApprovalStore(f).autonomous.value)
     }
 
-    @Test fun olderFilesKeepTheirAutonomousSwitch() {
+    @Test
+    fun olderFilesKeepTheirAutonomousSwitch() {
         // 旧版本的文件里还有审批档位和长期授权:不认了,只读询问 / 自主
-        val f = tmp.root.resolve("a.json").apply {
-            writeText("""{"mode":"AUTO","autonomous":true,"grants":[{"action":"send","app":"com.chat","target":"张三","element":"发送"}]}""")
-        }
+        val f =
+                tmp.root.resolve("a.json").apply {
+                    writeText(
+                            """{"mode":"AUTO","autonomous":true,"grants":[{"action":"send","app":"com.chat","target":"张三","element":"发送"}]}"""
+                    )
+                }
         assertTrue(ApprovalStore(f).autonomous.value)
         ApprovalStore(f).setAutonomous(false)
         assertFalse("mode" in f.readText() || "grants" in f.readText())
     }
 
-    /** 从询问开始的一份(默认是自主,这几条测的是换开关时各任务怎么跟)。 */
-    private fun control() = ApprovalControl(ApprovalStore(tmp.root.resolve("a.json"))).also { it.setAutonomous(false) }
+    /** 从询问开始的一份(默认就是询问,这几条测的是换开关时各任务怎么跟)。 */
+    private fun control() =
+            ApprovalControl(ApprovalStore(tmp.root.resolve("a.json"))).also {
+                it.setAutonomous(false)
+            }
 
-    @Test fun autonomousIsOnByDefaultAndAChoiceSurvivesARestart() {
+    @Test
+    fun autonomousIsOffByDefaultAndAChoiceSurvivesARestart() {
         val f = tmp.root.resolve("a.json")
-        assertTrue(ApprovalStore(f).autonomous.value)
+        assertFalse(ApprovalStore(f).autonomous.value)
         ApprovalControl(ApprovalStore(f)).setAutonomous(false)
         val again = ApprovalStore(f)
         assertFalse(again.autonomous.value)
@@ -40,7 +49,8 @@ class ApprovalStoreTest {
         assertTrue(ApprovalStore(f).autonomous.value)
     }
 
-    @Test fun runsInAskHaveAGateAndRunsInAutonomousDoNot() {
+    @Test
+    fun runsInAskHaveAGateAndRunsInAutonomousDoNot() {
         val c = control()
         val ask = c.start()
         assertFalse(ask.startedAutonomous)
@@ -53,7 +63,8 @@ class ApprovalStoreTest {
         assertNull(auto.gate())
     }
 
-    @Test fun remoteRunsAlwaysAskAndIgnoreTheSwitch() {
+    @Test
+    fun remoteRunsAlwaysAskAndIgnoreTheSwitch() {
         val c = control()
         c.setAutonomous(true)
         // 电脑经 MCP 交来的任务:开关开着也按询问开工,中途换开关也不跟
@@ -66,7 +77,8 @@ class ApprovalStoreTest {
         assertFalse(remote.autonomous())
     }
 
-    @Test fun switchingFollowsEveryRunningTask() {
+    @Test
+    fun switchingFollowsEveryRunningTask() {
         val c = control()
         val a = c.start()
         val b = c.start()

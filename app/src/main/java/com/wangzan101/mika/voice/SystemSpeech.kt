@@ -158,6 +158,13 @@ object SystemSpeech {
     /** 一次会话最多试几个识别服务(含默认的)。 */
     const val MAX_ATTEMPTS = 3
 
+    /**
+     * Raj 和用户对话时用的语音语言:个人版固定印地语(hi-IN)。识别 Hinglish(罗马字印地语)和 देवनागरी,
+     * 朗读也用它;App 界面文字仍然是英文,与这个无关。设备或语音引擎没装印地语语音包时,朗读会照常报
+     * 「不可用」,本机识别会退回联网识别。
+     */
+    const val ASSISTANT_TAG = "hi-IN"
+
     /** 本机识别说这个语言用不了(没装语言包等):换成联网识别再试。 */
     internal fun languageMissing(code: Int) = code == ERROR_LANGUAGE_NOT_SUPPORTED || code == ERROR_LANGUAGE_UNAVAILABLE
 

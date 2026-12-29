@@ -6,7 +6,6 @@ import com.wangzan101.mika.core.model.TtsCapabilities
 import com.wangzan101.mika.core.model.TtsModel
 import com.wangzan101.mika.core.model.TtsRequest
 import com.wangzan101.mika.core.model.TtsResponse
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.voice.model.VoiceErrorCategory
 import com.wangzan101.mika.voice.model.VoiceModelError
 import kotlinx.coroutines.CompletableDeferred
@@ -23,7 +22,7 @@ import java.util.Locale
 class SystemTtsModel(
     private val context: Context,
     private val engineFactory: (Context) -> SystemTtsEngine,
-    private val resolvedLanguage: () -> AppLanguage,
+    private val languageTag: () -> String,
     private val outputDir: () -> File,
     private val maxChars: Int = TtsCapabilities().maxChars,
     private val initTimeoutMs: Long = INIT_TIMEOUT_MS,

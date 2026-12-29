@@ -3,8 +3,8 @@ package com.wangzan101.mika.voice.model.adapters
 import android.content.Context
 import com.wangzan101.mika.core.model.TtsCapabilities
 import com.wangzan101.mika.core.model.TtsModel
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.voice.AndroidSystemTtsEngine
+import com.wangzan101.mika.voice.SystemSpeech
 import com.wangzan101.mika.voice.SystemTtsEngine
 import com.wangzan101.mika.voice.SystemTtsModel
 import com.wangzan101.mika.voice.model.ResolvedVoiceModel
@@ -31,7 +31,7 @@ class AndroidSystemTtsAdapter(
         return SystemTtsModel(
             context = app,
             engineFactory = { engineFactory(it, engine) },
-            resolvedLanguage = { AppLanguage.resolved(app) },
+            languageTag = { SystemSpeech.ASSISTANT_TAG },
             outputDir = { File(app.cacheDir, "voice") },
             maxChars = capabilities.maxChars,
         )

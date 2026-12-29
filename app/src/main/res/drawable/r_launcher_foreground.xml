@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面图标前景(108dp 自适应图层),也作安卓 13+ 主题图标的单色层。由 tools/brand/build_icons.py 生成,不要手改 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF6F4EF"
+        android:fillType="nonZero"
+        android:pathData="M19.79,15.12L33.78,15.12A4.67,4.67 0 0,1 38.45,19.79L38.45,88.21A4.67,4.67 0 0,1 33.78,92.88L19.79,92.88A4.67,4.67 0 0,1 15.12,88.21L15.12,19.79A4.67,4.67 0 0,1 19.79,15.12ZM35.34,15.12L57.11,15.12A22.55,22.55 0 0,1 57.11,60.22L35.34,60.22ZM41.56,25.23L41.56,50.11L54,50.11A12.44,12.44 0 0,0 54,25.23L41.56,25.23ZM33.78,58.67L60.22,58.67L81.99,92.88L61.78,92.88Z" />
+</vector>

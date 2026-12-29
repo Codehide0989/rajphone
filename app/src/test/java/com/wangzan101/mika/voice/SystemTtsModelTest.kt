@@ -5,7 +5,6 @@ import android.content.ContextWrapper
 import android.speech.tts.TextToSpeech
 import com.wangzan101.mika.core.model.TtsRequest
 import com.wangzan101.mika.core.model.TtsResponse
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.voice.model.MemoryVoiceCatalogBackend
 import com.wangzan101.mika.voice.model.TtsBinding
 import com.wangzan101.mika.voice.model.TtsProtocol
@@ -110,11 +109,11 @@ class SystemTtsModelTest {
 
     private fun model(
         engine: FakeEngine,
-        language: () -> AppLanguage = { AppLanguage.English },
+        languageTag: () -> String = { SystemSpeech.ASSISTANT_TAG },
     ) = SystemTtsModel(
         context = context,
         engineFactory = { engine },
-        resolvedLanguage = language,
+        languageTag = languageTag,
         outputDir = { tmp.root },
         initTimeoutMs = 1_000,
         synthesisTimeoutMs = 5_000,
@@ -267,7 +266,7 @@ class SystemTtsModelTest {
     @Test
     fun `a picked voice is applied and replaces the language choice`() = runTest {
         val engine = FakeEngine().apply { languageResult = TextToSpeech.LANG_NOT_SUPPORTED }
-        val tts = model(engine, language = { AppLanguage.Japanese })
+        val tts = model(engine, languageTag = { "ja-JP" })
 
         val response = tts.synthesize(TtsRequest("test", voice = " en-us-x-voice-local "))
 
@@ -277,7 +276,7 @@ class SystemTtsModelTest {
     }
 
     @Test
-    fun `a voice the engine does not offer falls back to the app language`() = runTest {
+    fun `a voice the engine does not offer falls back to the assistant language`() = runTest {
         val engine = FakeEngine().apply { voiceResult = SystemVoiceResult.NotOffered }
         val tts = model(engine)
 
@@ -286,7 +285,7 @@ class SystemTtsModelTest {
 
         assertEquals("audio/wav", response.mime)
         assertEquals("alloy", engine.voiceName)
-        assertEquals(Locale.forLanguageTag("en-US"), engine.language)
+        assertEquals(Locale.forLanguageTag("hi-IN"), engine.language)
     }
 
     @Test
@@ -295,7 +294,7 @@ class SystemTtsModelTest {
         model(engine).synthesize(TtsRequest("test", voice = " "))
 
         assertNull(engine.voiceName)
-        assertEquals(Locale.forLanguageTag("en-US"), engine.language)
+        assertEquals(Locale.forLanguageTag("hi-IN"), engine.language)
     }
 
     @Test

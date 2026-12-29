@@ -1,7 +1,6 @@
 package com.wangzan101.mika.voice.model.adapters
 
 import android.content.Context
-import com.wangzan101.mika.i18n.AppLanguage
 import com.wangzan101.mika.settings.Provider
 import com.wangzan101.mika.settings.ProviderConfig
 import com.wangzan101.mika.settings.ProviderStore
@@ -296,7 +295,7 @@ private val defaultBailianSession: SttSessionFactory = { _, model, tag, hooks ->
 }
 
 internal fun languageTag(context: Context, language: String?): String =
-    language ?: SystemSpeech.speechTag(AppLanguage.current(context))
+    language ?: SystemSpeech.ASSISTANT_TAG
 
 /** 流式识别要告诉服务的语言;[tag] 为空(这个服务设的是「自动」)时不指定。 */
 internal fun asrLanguage(tag: String): AsrLanguage = AsrLanguage.of(SystemSpeech.isoCode(tag))

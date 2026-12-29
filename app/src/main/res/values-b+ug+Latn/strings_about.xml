@@ -13,15 +13,6 @@
     <string name="about_feedback_sheet_sub">Mesilige yoluqqanda yaki pikringiz bolghanda, özingizge qolay bir yerni tallap aptorgha ëyting</string>
     <string name="about_feedback_github">GitHub ta mesile yollash</string>
     <string name="about_feedback_github_sub">Bug melum qilish, telep otturigha qoyush, ilgirilishini iz qoghlighili bolidu</string>
-    <string name="about_group">Aptor bilen alaqilishish</string>
-    <string name="about_group_sub">Ündidar qoshup ishlitish usulini sözlishing, pikir bëring</string>
-    <string name="about_group_sheet_title">Aptor bilen alaqilishish</string>
-    <string name="about_group_sheet_sub">Ishlitish usuli heqqide paranglishish, pikir bërish; ündidarda qoshqanda izahatqa Mika dep yëzing</string>
-    <string name="about_group_hint">Resimni uzun bësip saqlang · yaki ündidarda sayileng</string>
-    <string name="about_save_qr">Ikki ölchemlik kodni saqlash</string>
-    <string name="about_qr_saved">Ikki ölchemlik kod albomgha saqlandi</string>
-    <string name="about_qr_save_failed">Saqlighili bolmidi, ëkranni kësip saqlisingiz bolidu</string>
-    <string name="about_follow">X da egishish</string>
     <string name="about_repo">Ochuq kodluq ambar</string>
     <string name="about_guide">Ishlitish chüshendürüshi</string>
     <string name="about_data_note">Mukaning öz mulazimëtiri yoq\nSözliringiz peqet özingiz tengshigen modël mulazimet teminligüchigila ewetilidu</string>
