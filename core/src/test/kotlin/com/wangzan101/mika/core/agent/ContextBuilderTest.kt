@@ -35,7 +35,7 @@ class ContextBuilderTest {
         val m = ContextBuilder().notice("步数自查", "正文里有 </context> 也不会提前合上")
         val t = text(m)
         assertEquals(Role.User, m.role)
-        assertTrue(t, t.startsWith("<context kind=\"notice\" source=\"步数自查\" trust=\"${Trust.Mika.label}\">\n"))
+        assertTrue(t, t.startsWith("<context kind=\"notice\" source=\"步数自查\" trust=\"${Trust.Raj.label}\">\n"))
         assertTrue(t.endsWith("\n</context>"))
         assertEquals(1, Regex("</context>").findAll(t).count())
         assertEquals(ContextKind.Notice, ContextBuilder.kindOf(m))
@@ -222,7 +222,7 @@ class ContextBuilderTest {
         assertEquals(listOf(ContextKind.Memory, ContextKind.TaskSource, null, ContextKind.Channel), s.messages.map { ContextBuilder.kindOf(it) })
         val note = s.messages[1]
         assertTrue(text(note).startsWith("<context kind=\"task_source\""))
-        assertTrue(Trust.Mika.label in text(note))
+        assertTrue(Trust.Raj.label in text(note))
         assertEquals(Author.Mika, note.author)
         assertEquals("读包,没有包就自己判断", text(s.messages[2]))
         assertTrue(ContextKind.TaskSource.pinned)
@@ -236,7 +236,7 @@ class ContextBuilderTest {
         assertEquals(listOf(ContextKind.Memory, ContextKind.Observed, ContextKind.DeskNote, null, ContextKind.Channel), s.messages.map { ContextBuilder.kindOf(it) })
         val note = s.messages[2]
         assertTrue(text(note).startsWith("<context kind=\"desk_note\""))
-        assertTrue(Trust.Mika.label in text(note))
+        assertTrue(Trust.Raj.label in text(note))
         assertEquals(Author.Mika, note.author)
         assertEquals("用户刚才说要靠窗", ContextBuilder.bodyOf(note))
         assertEquals("帮我订明早的票", text(s.messages[3]))
