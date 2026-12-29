@@ -135,7 +135,7 @@ class SystemTtsModelTest {
         assertArrayEquals(bytes, response.bytes)
         assertEquals("hello", engine.synthesizedText)
         assertEquals(1.25f, engine.rate)
-        assertEquals(Locale.forLanguageTag("en-US"), engine.language)
+        assertEquals(Locale.forLanguageTag("hi-IN"), engine.language)
         assertTrue(engine.stopped)
         assertTrue(engine.shutdown)
         assertFalse(engine.synthesizedFile?.exists() ?: true)

@@ -98,9 +98,9 @@ class AndroidDeviceFilesTest {
 
     @Test fun helperFailureMessagesExplainHowToRecover() {
         assertTrue(helperStatusMessage("helper_unavailable").contains("Reconnect"))
-        assertTrue(helperStatusMessage("helper_unavailable").contains("update Mika"))
+        assertTrue(helperStatusMessage("helper_unavailable").contains("update Raj"))
         assertTrue(helperStatusMessage("helper_incompatible").contains("incompatible"))
-        assertTrue(helperStatusMessage("helper_incompatible").contains("Update Mika"))
+        assertTrue(helperStatusMessage("helper_incompatible").contains("Update Raj"))
         assertTrue(helperStatusMessage("policy_unsynced").contains("not synced"))
         assertTrue(helperStatusMessage("policy_unsynced").contains("Toggle"))
         assertTrue(helperStatusMessage("policy_changed").contains("changed"))
