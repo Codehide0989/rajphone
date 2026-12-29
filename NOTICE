@@ -1,2 +1,11 @@
 Mika
 Copyright 2026 wangzan101
+
+This product is a modified version of Mika (https://github.com/wangzan101/Mika),
+renamed to "Raj" and published at https://github.com/Codehide0989/rajphone.
+It is a personal, unaffiliated fork: it is not made, endorsed or supported by the
+original author. Modifications were made in 2026 by the Raj project
+(https://github.com/Codehide0989/rajphone).
+
+The original work is licensed under the Apache License, Version 2.0; a copy is in
+LICENSE. Third-party notices are in licenses/THIRD_PARTY_NOTICES.md.

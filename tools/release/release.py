@@ -26,10 +26,10 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]  # tools/release -> 仓库根
 GRADLE_FILE = REPO_ROOT / "app" / "build.gradle.kts"
 APK_DIR = REPO_ROOT / "app" / "build" / "outputs" / "apk" / "release"
-GITHUB_REPO = "wangzan101/Mika"
-PACKAGE = "com.wangzan101.mika"
-# 发布密钥(CN=Mika, O=wangzan101)的证书指纹;签名换成别的证书说明本机签名没配对,老用户会装不上
-RELEASE_CERT_SHA256 = "83a8dbc6ba68887997fe1842529e879eb68b1c2c39482ced4e3455e0596f27d2"
+GITHUB_REPO = "Codehide0989/rajphone"
+PACKAGE = "com.raj.assistant"
+# 发布密钥的证书指纹;留空则跳过这一步(用自己的密钥签名时先留空,配好后再填上)。
+RELEASE_CERT_SHA256 = ""
 SIGNING_PROPS = ["mikaReleaseStoreFile", "mikaReleaseStorePassword", "mikaReleaseKeyAlias", "mikaOldStoreFile"]
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 
@@ -66,7 +66,7 @@ def bump(gradle: str, version: str) -> tuple[str, int]:
 
 
 def apk_names(version: str) -> list[str]:
-    return [f"Mika-v{version}.apk", f"Mika-v{version}-arm64.apk"]
+    return [f"Raj-v{version}.apk", f"Raj-v{version}-arm64.apk"]
 
 
 def parse_badging(text: str) -> dict:
@@ -188,7 +188,7 @@ def verify(version: str | None = None) -> list[Path]:
         if info != {"package": PACKAGE, "code": code, "name": version}:
             raise ReleaseError(f"{apk.name}: expected {PACKAGE} {version} ({code}), got {info}")
         certs = parse_certs(run(apksigner, "verify", "--print-certs", str(apk)))
-        if certs != [RELEASE_CERT_SHA256]:
+        if RELEASE_CERT_SHA256 and certs != [RELEASE_CERT_SHA256]:
             raise ReleaseError(f"{apk.name} is not signed with the release key: {certs}")
         print(f"ok {apk.name}  {apk.stat().st_size} bytes  {version} ({code})  release key")
     return apks
