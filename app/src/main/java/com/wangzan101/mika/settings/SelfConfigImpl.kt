@@ -14,10 +14,10 @@ class SelfConfigImpl(
     private val flags: FeatureFlags,
 ) : SelfConfig {
     override fun options(): List<SelfConfig.Option> = listOf(
-        SelfConfig.Option(KEY_PACE, "操作节奏", flags.operatingPace().name.lowercase(), listOf("fast", "standard", "human")),
-        SelfConfig.Option(KEY_THEME, "外观", flags.themeMode().name.lowercase(), listOf("system", "light", "dark")),
-        SelfConfig.Option(KEY_ACCENT, "强调色", flags.themeAccent().name.lowercase(), ACCENTS),
-        SelfConfig.Option(KEY_CAPSULE, "悬浮胶囊", flags.capsuleMode().name.lowercase(), listOf("off", "duringtasks", "always")),
+        SelfConfig.Option(KEY_PACE, "Operating pace", flags.operatingPace().name.lowercase(), listOf("fast", "standard", "human")),
+        SelfConfig.Option(KEY_THEME, "Appearance", flags.themeMode().name.lowercase(), listOf("system", "light", "dark")),
+        SelfConfig.Option(KEY_ACCENT, "Accent color", flags.themeAccent().name.lowercase(), ACCENTS),
+        SelfConfig.Option(KEY_CAPSULE, "Floating capsule", flags.capsuleMode().name.lowercase(), listOf("off", "duringtasks", "always")),
     )
 
     override fun set(key: String, value: String): String? {

@@ -207,7 +207,7 @@ fun JevSettingsContent(
                     JevPreset.Google -> "Google"
                     JevPreset.TypeSafe -> "TypeSafe"
                     JevPreset.OpenRouter -> "OpenRouter"
-                    JevPreset.AliyunTokenPlan -> "阿里云百炼 Token Plan"
+                    JevPreset.AliyunTokenPlan -> "Alibaba Cloud Bailian Token Plan"
                     JevPreset.Custom -> stringResource(R.string.preset_custom)
                 }
                 SelectChip(label, preset == p, { if (!busy) onPreset(p) }, Modifier.testTag("jev-preset-${p.name}"))

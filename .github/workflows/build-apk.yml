@@ -1,11 +1,12 @@
 name: Build Raj APK
 
 # Build a signed Raj APK in the cloud (no Android SDK needed on your own machine).
-# - Actions > Build Raj APK > Run workflow: builds the APK and uploads it as an artifact.
+# - Push to main or Actions > Build Raj APK > Run workflow: builds the APK and uploads it as an artifact.
 # - Push a tag like v0.1.74: also attaches the APKs to a GitHub Release.
 on:
   workflow_dispatch:
   push:
+    branches: ["main"]
     tags: ["v*"]
 
 permissions:
